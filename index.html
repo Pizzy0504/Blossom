@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Sage</title>
+
+<style>
+
+body{
+    margin:0;
+    background:black;
+    font-family:Georgia, serif;
+    color:white;
+}
+
+/* Red Moon */
+
+.moon{
+    position:fixed;
+    top:40px;
+    right:60px;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle,#ff1a1a,#700000);
+    box-shadow:0 0 80px red;
+}
+
+/* Page sections */
+
+.section{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+/* Main card */
+
+.container{
+    background:rgba(0,0,0,0.8);
+    border:1px solid darkred;
+    padding:50px;
+    border-radius:20px;
+    width:520px;
+    box-shadow:0 0 40px rgba(255,0,0,0.6);
+}
+
+/* Title */
+
+h1{
+    color:#ff3b3b;
+    font-size:40px;
+}
+
+/* Clickable words */
+
+.blood-word{
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.blood-word.active{
+    color:#ff0000;
+    text-shadow:0 0 10px red;
+    position:relative;
+}
+
+/* dripping blood effect */
+
+.blood-word.active::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:100%;
+    width:4px;
+    height:15px;
+    background:red;
+    animation:drip 1s infinite;
+}
+
+@keyframes drip{
+    0%{height:0}
+    50%{height:12px}
+    100%{height:18px}
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    background:darkred;
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    box-shadow:0 0 15px red;
+}
+
+.joke{
+    display:none;
+    margin-top:20px;
+    font-size:20px;
+    color:#ff4d4d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<!-- Section 1 -->
+
+<div class="section">
+
+<div class="container">
+
+<h1>A Small Invitation</h1>
+
+<p>
+
+Dear <span class="blood-word">Sage</span>,<br><br>
+
+Curiosity brought you here tonight.<br><br>
+
+Under this red moon,<br>
+I thought I would invite you<br>
+for a <span class="blood-word">conversation</span>,<br>
+maybe some <span class="blood-word">laughter</span>,<br>
+or even <span class="blood-word">coffee</span>.
+
+</p>
+
+<button onclick="showJoke()">Reveal the Question</button>
+
+<div class="joke" id="joke">
+
+I guess this is where I stop hiding behind the mystery 😅<br><br>
+
+Truth is…<br>
+I didn’t make this just for fun.<br><br>
+
+I made it because of <span class="blood-word">you</span>.<br><br>
+
+Somehow, you became someone<br>
+I actually want to spend real time with.<br><br>
+
+So I’ll ask you properly…<br><br>
+
+Will you be my <span class="blood-word">girl</span>?<br><br>
+
+And if you’re smiling right now…<br>
+can I see you on <span class="blood-word">Sunday</span><br>
+or maybe <span class="blood-word">Monday</span> afternoon?<br><br>
+
+Just you, me…<br>
+and a moment worth it.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Section 2 (extra scroll area) -->
+
+<div class="section">
+
+<h2 style="color:#8b0000;">
+Keep scrolling… the night is still young 🌙
+</h2>
+
+</div>
+
+<script>
+
+/* reveal joke */
+
+function showJoke(){
+document.getElementById("joke").style.display="block";
+}
+
+/* make words turn bloody */
+
+let words=document.querySelectorAll(".blood-word");
+
+words.forEach(word=>{
+word.addEventListener("click",()=>{
+word.classList.toggle("active");
+});
+});
+
+</script>
+
+</body>
+</html>
